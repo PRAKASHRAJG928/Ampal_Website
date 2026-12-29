@@ -1,0 +1,207 @@
+<ng-container *ngIf="post as activePost; else blogListing">
+  <main class="blog-page blog-detail-page">
+    <div class="reading-progress" [style.width.%]="readingProgress" aria-hidden="true"></div>
+    <section class="post-heading" aria-labelledby="post-title">
+      <nav class="post-breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a><span aria-hidden="true">›</span>
+        <a routerLink="/blog">Blog</a><span aria-hidden="true">›</span>
+        <span aria-current="page">{{ activePost.title }}</span>
+      </nav>
+      <span class="category-pill">{{ activePost.category }}</span>
+      <h1 id="post-title">{{ activePost.title }}</h1>
+      <div class="post-meta">
+        <span class="author-avatar" aria-hidden="true">AMPAL</span>
+        <span>By {{ activePost.author }}</span>
+        <span class="meta-separator" aria-hidden="true">·</span>
+        <time [attr.datetime]="activePost.dateIso">{{ activePost.date }}</time>
+        <span class="meta-separator" aria-hidden="true">·</span>
+        <span>{{ activePost.readTime }}</span>
+      </div>
+    </section>
+
+    <figure class="post-cover">
+      <div class="image-fallback"></div>
+      <img [src]="activePost.image" [alt]="activePost.imageAlt" width="1440" height="810" loading="lazy" (error)="onImageError($event)" />
+      <figcaption>{{ activePost.imageAlt }}</figcaption>
+    </figure>
+
+    <div class="post-layout">
+      <article class="blog-article-content" [attr.aria-label]="activePost.title" [innerHTML]="activePost.content"></article>
+      <aside class="article-sidebar">
+        <details class="toc-card mobile-toc">
+          <summary>In this article</summary>
+          <nav aria-label="Table of contents">
+            <a *ngFor="let item of tableOfContents" [class.toc-subheading]="item.level === 3" [href]="'#' + item.id">{{ item.title }}</a>
+          </nav>
+        </details>
+        <section class="toc-card desktop-toc" aria-labelledby="toc-heading">
+          <h2 id="toc-heading">In this article</h2>
+          <nav aria-label="Table of contents">
+            <a *ngFor="let item of tableOfContents" [class.toc-subheading]="item.level === 3" [href]="'#' + item.id">{{ item.title }}</a>
+          </nav>
+        </section>
+        <section class="sidebar-cta">
+          <span class="blog-eyebrow">EXPERT GUIDANCE</span>
+          <h2>Need the right freezer?</h2>
+          <p>Speak with our Coimbatore specialists to find the ideal capacity and model for your business.</p>
+          <a class="blog-primary-button" routerLink="/contactus">Contact Us</a>
+        </section>
+      </aside>
+    </div>
+
+    <section class="post-end matter-container" aria-label="Share this article">
+      <div class="share-row">
+        <strong>Share this article</strong>
+        <a [href]="shareUrl('whatsapp')" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+        <a [href]="shareUrl('linkedin')" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a>
+        <a [href]="shareUrl('facebook')" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+        <button type="button" (click)="copyLink()">Copy link</button>
+        <span class="copy-status" aria-live="polite">{{ copyStatus }}</span>
+      </div>
+      <nav class="post-navigation" aria-label="More articles">
+        <a *ngIf="previousPost as previous" [routerLink]="['/blog', previous.slug]">
+          <span>← Previous article</span><strong>{{ previous.title }}</strong>
+        </a>
+        <a *ngIf="nextPost as next" class="next-post" [routerLink]="['/blog', next.slug]">
+          <span>Next article →</span><strong>{{ next.title }}</strong>
+        </a>
+      </nav>
+    </section>
+
+    <section class="related-section" aria-labelledby="related-title">
+      <div class="section-heading">
+        <p class="blog-eyebrow">KEEP EXPLORING</p>
+        <h2 id="related-title">Related articles</h2>
+      </div>
+      <div class="blog-grid related-grid">
+        <article class="post-card" *ngFor="let related of relatedPosts">
+          <a class="post-image" [routerLink]="['/blog', related.slug]" [attr.aria-label]="'Read ' + related.title">
+            <div class="image-fallback"></div>
+            <img [src]="related.image" [alt]="related.imageAlt" width="800" height="450" loading="lazy" (error)="onImageError($event)" />
+          </a>
+          <div class="post-card-body">
+            <span class="category-pill">{{ related.category }}</span>
+            <h3><a [routerLink]="['/blog', related.slug]">{{ related.title }}</a></h3>
+            <p>{{ related.excerpt }}</p>
+            <div class="post-card-footer">
+              <span><time [attr.datetime]="related.dateIso">{{ related.date }}</time> · {{ related.readTime }}</span>
+              <a [routerLink]="['/blog', related.slug]" [attr.aria-label]="'Read ' + related.title">→</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</ng-container>
+
+<ng-template #blogListing>
+  <main class="blog-page">
+    <section class="blog-hero">
+      <p class="blog-eyebrow">AMPAL JOURNAL</p>
+      <h1>Insights for a <em>cooler</em> world.</h1>
+      <p class="blog-intro">
+        Practical buying guides, energy-saving tips, and commercial refrigeration insights.
+      </p>
+    </section>
+
+    <section class="blog-content" aria-labelledby="blog-updates-title">
+      <div class="section-heading">
+        <p class="blog-eyebrow">LATEST ARTICLES</p>
+        <h2 id="blog-updates-title">Latest from AMPAL</h2>
+        <p class="section-subtitle">Actionable advice to help you select, organise, and maintain your commercial deep freezer.</p>
+      </div>
+
+      <div *ngIf="!postNotFound; else missingPost"> 
+        <div class="blog-toolbar">
+          <nav class="category-filters" aria-label="Filter articles by category">
+            <button
+              *ngFor="let category of categories"
+              type="button"
+              [class.is-active]="selectedCategory === category"
+              [attr.aria-pressed]="selectedCategory === category"  
+              (click)="selectCategory(category)"
+            >{{ category }}</button> 
+          </nav>
+          <label class="blog-search">
+            <span class="visually-hidden">Search articles</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input type="search" placeholder="Search articles" [value]="searchTerm" (input)="setSearchTerm($event)" />
+          </label>
+        </div>
+
+        <article class="featured-post" *ngIf="featuredPost as featured">
+          <a class="featured-image" [routerLink]="['/blog', featured.slug]" [attr.aria-label]="'Read ' + featured.title">
+            <div class="image-fallback"></div>
+            <img [src]="featured.image" [alt]="featured.imageAlt" width="1000" height="720" loading="lazy" (error)="onImageError($event)" />
+            <span class="featured-badge">Featured</span>
+          </a>
+          <div class="featured-copy">
+            <span class="category-pill">{{ featured.category }}</span>
+            <h3><a [routerLink]="['/blog', featured.slug]">{{ featured.title }}</a></h3>
+            <p>{{ featured.excerpt }}</p>
+            <div class="post-card-footer">
+              <span><time [attr.datetime]="featured.dateIso">{{ featured.date }}</time> · {{ featured.readTime }}</span>
+              <a class="read-article-link" [routerLink]="['/blog', featured.slug]">Read article <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </article>
+
+        <div class="blog-grid" *ngIf="visiblePosts.length">
+          <article class="post-card" *ngFor="let article of visiblePosts">
+            <a class="post-image" [routerLink]="['/blog', article.slug]" [attr.aria-label]="'Read ' + article.title">
+              <div class="image-fallback"></div>
+              <img [src]="article.image" [alt]="article.imageAlt" width="800" height="450" loading="lazy" (error)="onImageError($event)" />
+            </a>
+            <div class="post-card-body">
+              <span class="category-pill">{{ article.category }}</span>
+              <h3><a [routerLink]="['/blog', article.slug]">{{ article.title }}</a></h3>
+              <p>{{ article.excerpt }}</p>
+              <div class="post-card-footer">
+                <span><time [attr.datetime]="article.dateIso">{{ article.date }}</time> · {{ article.readTime }}</span>
+                <a [routerLink]="['/blog', article.slug]" [attr.aria-label]="'Read ' + article.title">→</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <nav class="pagination" *ngIf="filteredPosts.length" aria-label="Article pages">
+          <button
+            *ngFor="let page of pageNumbers"
+            type="button"
+            [class.is-active]="currentPage === page"
+            [attr.aria-current]="currentPage === page ? 'page' : null"
+            [attr.aria-label]="'Page ' + page"
+            (click)="setPage(page)"
+          >{{ page }}</button>
+        </nav>
+
+        <div class="empty-state" *ngIf="!filteredPosts.length">
+          <span class="empty-icon" aria-hidden="true">❄</span>
+          <h3>No articles found</h3>
+          <p>Try a different search or category.</p>
+          <button type="button" class="blog-primary-button" (click)="clearFilters()">Clear filters</button>
+        </div>
+
+        <section class="blog-contact-band" aria-label="Contact AMPAL">
+          <div>
+            <p class="blog-eyebrow">A COOLER WAY FORWARD</p>
+            <h2>Need help choosing the right freezer?</h2>
+          </div>
+          <div class="contact-band-actions">
+            <a class="blog-primary-button" routerLink="/contactus">Contact Us</a>
+            <a href="tel:+917200015145">+91 7200015145</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</ng-template>
+
+<ng-template #missingPost>
+  <div class="empty-state missing-post">
+    <span class="empty-icon" aria-hidden="true">❄</span>
+    <h3>Article not found</h3>
+    <p>This article may have moved. Browse the latest from AMPAL instead.</p>
+    <a class="blog-primary-button" routerLink="/blog">Back to the journal</a>
+  </div>
+</ng-template>

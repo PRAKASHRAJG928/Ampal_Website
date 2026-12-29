@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /addproduct
+
+Sitemap: https://ampalindia.com/sitemap.xml

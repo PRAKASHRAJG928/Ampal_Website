@@ -1,0 +1,47 @@
+{
+  "site": {
+    "name": "AMPAL India",
+    "baseUrl": "https://ampalindia.com",
+    "locale": "en_IN"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "title": "Deep Freezer Manufacturer in Coimbatore | AMPAL India",
+      "description": "AMPAL manufactures commercial deep freezers in Coimbatore, including glass-top and hard-top models for retail, food service and pharmaceutical businesses across India.",
+      "index": true
+    },
+    {
+      "path": "/products",
+      "title": "Commercial Deep Freezers | Glass Top & Hard Top | AMPAL",
+      "description": "Explore AMPAL glass-top and hard-top commercial deep freezers with capacities from 150 litres to 500 litres and request a sales enquiry.",
+      "index": true
+    },
+    {
+      "path": "/about",
+      "title": "About AMPAL | Deep Freezer Manufacturer in Coimbatore",
+      "description": "Learn about AMPAL Freezers India Pvt. Ltd., a commercial deep-freezer manufacturer serving retail, food service and pharmaceutical sectors across India.",
+      "index": true
+    },
+    {
+      "path": "/contactus",
+      "title": "Contact AMPAL | Commercial Freezer Enquiries",
+      "description": "Contact AMPAL in Madukkarai, Coimbatore for commercial deep-freezer availability, specifications and bulk-sales enquiries.",
+      "index": true
+    },
+    {
+      "path": "/blog",
+      "title": "Deep Freezer Buying Guides | AMPAL Journal",
+      "description": "Read AMPAL commercial freezer buying guides covering capacity, glass-top and hard-top models, maintenance and business applications.",
+      "index": true
+    },
+    {
+      "path": "/addproduct",
+      "title": "AMPAL Administration",
+      "description": "Administrative page.",
+      "index": false
+    }
+  ],
+  "productTitleTemplate": "{name} {capacity} {category} | AMPAL India",
+  "productDescriptionTemplate": "View the AMPAL {name} {capacity} {category}. See verified model details and contact AMPAL for availability and a quote."
+}

@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is AMPAL located?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AMPAL's published corporate office is in Madukkarai, Coimbatore, Tamil Nadu."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What types of commercial freezers does AMPAL sell?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AMPAL publishes a catalogue containing glass-top and hard-top commercial deep freezers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What freezer capacities are published in the AMPAL catalogue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The AMPAL catalogue lists 150-litre, 300-litre, 400-litre and 500-litre models."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What refrigerant is used in GTF-300-ACD and GTF-400-ACD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The published specifications list R290 refrigerant for both GTF-300-ACD and GTF-400-ACD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I contact AMPAL for a freezer enquiry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call +91-7200015145 or email sk@ampalindia.com for product availability and sales enquiries."
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-md custom-header" aria-label="Main navigation">
+  <div class="container-fluid header-container">
+    <a class="navbar-brand" routerLink="/" aria-label="AMPAL home" (click)="closeNavbar()">
+      <img src="assets/images/ampal-cold-solutions-logo.png" alt="AMPAL — Your Freeze Solution" class="logo-img" />
+    </a>
+
+    <button
+      class="navbar-toggler header-toggle"
+      type="button"
+      (click)="toggleNavbar()"
+      [attr.aria-expanded]="navbarOpen"
+      aria-controls="navbarNav"
+      aria-label="Toggle navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="navbarOpen" id="navbarNav">
+      <ul class="navbar-nav header-links">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeNavbar()">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeNavbar()">About Us</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="productsDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Our Products
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+            <li>
+              <a class="dropdown-item" [routerLink]="'/products'" [queryParams]="{ category: 'Glass Top Freezer' }" (click)="closeNavbar()">
+                Glass Top Freezer
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" [routerLink]="'/products'" [queryParams]="{ category: 'Hard Top Freezer' }" (click)="closeNavbar()">
+                Hard Top Freezer
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/why-choose-us" routerLinkActive="active" (click)="closeNavbar()">Why Choose Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/blog" routerLinkActive="active" (click)="closeNavbar()">Blog</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link contact-link" routerLink="/contactus" routerLinkActive="active" (click)="closeNavbar()">Contact Us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

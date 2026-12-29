@@ -1,0 +1,148 @@
+<div class="product-wrapper py-4">
+  <section class="all-products-section">
+    <div class="container-fluid px-md-5">
+      <div class="row">
+        <aside class="col-md-3 mb-4 filters-sidebar">
+          <div class="filter-card">
+            <div class="filter-card-heading">
+              <div>
+                <p class="filter-eyebrow">Refine your search</p>
+                <h3>Filters</h3>
+              </div>
+              <button
+                class="clear-all-link"
+                type="button"
+                [disabled]="!hasActiveFilters"
+                (click)="clearAllFilters()"
+              >
+                Clear all
+              </button>
+            </div>
+
+            <section class="filter-group" aria-labelledby="category-filter-title">
+              <h4 class="filter-title" id="category-filter-title">Category</h4>
+              <div class="category-filter-row" *ngFor="let category of categories; let i = index">
+              <input
+                class="category-checkbox"
+                type="checkbox"
+                id="category-filter-{{ i }}"
+                [value]="category"
+                (change)="onCategoryFilterChange(category)"
+                [checked]="selectedCategories.includes(category)"
+              />
+                <label class="category-filter-label" for="category-filter-{{ i }}">{{ category }}</label>
+              </div>
+            </section>
+
+            <section class="filter-group capacity-filter-group" aria-labelledby="capacity-filter-title">
+              <h4 class="filter-title" id="capacity-filter-title">Capacity</h4>
+              <div class="capacity-chip-list" role="group" aria-label="Filter by capacity">
+                <button
+                  *ngFor="let capacity of capacities"
+                  class="capacity-chip"
+                  type="button"
+                  [class.is-active]="selectedCapacities.includes(capacity)"
+                  [attr.aria-pressed]="selectedCapacities.includes(capacity)"
+                  (click)="onCapacityFilterChange(capacity)"
+                >
+                  {{ capacity }}
+                </button>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <div class="col-md-9">
+          <h2 class="section-heading mb-4">All Products</h2>
+          <div class="products-toolbar">
+            <p class="results-count" aria-live="polite">
+              <strong>{{ filteredProducts.length }}</strong>
+              {{ filteredProducts.length === 1 ? 'product' : 'products' }} found
+            </p>
+
+            <div class="active-filter-list" *ngIf="hasActiveFilters" role="group" aria-label="Active filters">
+              <button
+                *ngFor="let category of selectedCategories"
+                class="active-filter-tag"
+                type="button"
+                [attr.aria-label]="'Remove category filter ' + category"
+                (click)="removeCategoryFilter(category)"
+              >
+                {{ category }} <span aria-hidden="true">×</span>
+              </button>
+              <button
+                *ngFor="let capacity of selectedCapacities"
+                class="active-filter-tag"
+                type="button"
+                [attr.aria-label]="'Remove capacity filter ' + capacity"
+                (click)="removeCapacityFilter(capacity)"
+              >
+                {{ capacity }} <span aria-hidden="true">×</span>
+              </button>
+            </div>
+
+            <label class="sort-control">
+              <span>Sort by</span>
+              <select #sortSelect [value]="sortOption" (change)="onSortChange(sortSelect.value)">
+                <option value="featured">Default order</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="capacity-asc">Capacity: low to high</option>
+                <option value="capacity-desc">Capacity: high to low</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row g-4 product-grid">
+            <div
+              class="col-sm-6 col-md-4 product-grid-item"
+              *ngFor="let product of sortedProducts; let i = index; trackBy: trackFilteredProduct"
+              [style.animation-delay]="(i * 35) + 'ms'"
+            >
+              <div class="card h-100 shadow-sm product-card">
+                <div class="product-image-wrapper">
+                  <img [src]="product.imageUrl" [alt]="product.name" class="card-img-top" />
+                </div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div>
+                    <span class="product-card-meta">{{ product.category }} · {{ product.capacity }}</span>
+                    <h5 class="card-title mb-2">{{ product.name }}</h5>
+                  </div>
+
+                <!--  <div class="mb-2">
+                    <p class="mb-1 text-success fw-bold fs-5">
+                      ₹{{ product.price | number:'1.0-0' }}
+                    </p>
+                    <p *ngIf="product.discountActive" class="mb-0">
+                      <del class="text-muted">₹{{ product.mrp | number:'1.0-0' }}</del>
+                    </p>
+                  </div> -->
+
+                  <a [routerLink]="['/product', product.id]" class="stretched-link text-decoration-none text-primary">
+                    <span>Explore</span>
+                    <span class="explore-arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="filteredProducts.length === 0" class="col-12">
+              <div class="empty-state" role="status" aria-live="polite">
+                <span class="empty-state-mark" aria-hidden="true">0</span>
+                <p class="empty-state-eyebrow">NO MATCHES</p>
+                <h3>No matching freezers found</h3>
+                <p>Try clearing one or more filters to view our complete commercial freezer range.</p>
+                <button
+                  class="empty-state-clear"
+                  type="button"
+                  [disabled]="!hasActiveFilters"
+                  (click)="clearAllFilters()"
+                >
+                  Clear all filters
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

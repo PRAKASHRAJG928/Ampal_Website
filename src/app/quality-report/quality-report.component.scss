@@ -1,0 +1,29 @@
+.info-card {
+  background-color: #f9fafb;
+  border-left: 4px solid #6366f1;
+  transition: all 0.2s ease;
+}
+
+.info-card:hover {
+  background-color: #eef2ff;
+  border-left-color: #4f46e5;
+}
+
+.card-header {
+  font-weight: 500;
+}
+
+.badge {
+  font-size: 0.85rem;
+}
+
+.bg-pastel-blue    { background-color: #eaf3ff; }
+.bg-pastel-pink    { background-color: #ffeef2; }
+.bg-pastel-yellow  { background-color: #fff8dc; }
+.bg-pastel-purple  { background-color: #f3edff; }
+.bg-pastel-green   { background-color: #eafff1; }
+
+
+.badge.shadow-sm {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}

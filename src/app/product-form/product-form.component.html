@@ -1,0 +1,95 @@
+<div class="product-form container mt-5">
+  <h2 class="mb-4">Add New Product</h2>
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
+    
+    <div class="mb-3">
+      <label for="name" class="form-label">Product Name</label>
+      <input type="text" id="name" class="form-control" formControlName="name" />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea id="description" rows="3" class="form-control" formControlName="description"></textarea>
+    </div>
+
+    <!-- NEW: Type -->
+    <div class="mb-3">
+      <label for="type" class="form-label">Type</label>
+      <select id="type" class="form-select" formControlName="type">
+        <option value="">Select Type</option>
+        <option value="Deep Freezer">Deep Freezer</option>
+      </select>
+    </div>
+
+    <!-- NEW: Category -->
+    <div class="mb-3">
+      <label for="category" class="form-label">Category</label>
+      <select id="category" class="form-select" formControlName="category">
+        <option value="">Select Category</option>
+        <option value="Glass Top Freezer">Glass Top Freezer</option>
+        <option value="Hard Top Freezer">Hard Top Freezer</option>
+      </select>
+    </div>
+
+    <!-- NEW: SubCategory -->
+    <div class="mb-3">
+      <label for="subCategory" class="form-label">Sub Category</label>
+      <select id="subCategory" class="form-select" formControlName="subCategory">
+        <option value="">Select Sub Category</option>
+        <option value="Single Door">Single Door</option>
+        <option value="Double Door">Double Door</option>
+      </select>
+    </div>
+
+    <!-- NEW: Capacity -->
+    <div class="mb-3">
+      <label for="capacity" class="form-label">Capacity</label>
+      <select id="capacity" class="form-select" formControlName="capacity">
+        <option value="">Select Capacity</option>
+        <option value="150 Ltr">150 Ltr</option>
+        <option value="300 Ltr">300 Ltr</option>
+        <option value="400 Ltr">400 Ltr</option>
+        <option value="500 Ltr">500 Ltr</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="mrp" class="form-label">M.R.P</label>
+      <input type="number" id="mrp" class="form-control" formControlName="mrp" />
+    </div>
+
+    <div class="mb-3">
+      <label for="price" class="form-label">Discounted Price</label>
+      <input type="number" id="price" class="form-control" formControlName="price" />
+    </div>
+
+    <div class="mb-3 form-check">
+      <input type="checkbox" id="discountActive" class="form-check-input" formControlName="discountActive" />
+      <label for="discountActive" class="form-check-label">Discount Active</label>
+    </div>
+
+    <div class="mb-3">
+      <label for="image" class="form-label">Product Image</label>
+      <input type="file" id="image" class="form-control" (change)="onFileChange($event)" />
+    </div>
+
+    <div class="mb-3">
+      <label for="mainImages" class="form-label">Main View Images</label>
+      <input type="file" id="mainImages" class="form-control" multiple (change)="onMainImagesChange($event)" />
+    </div>
+
+    <div class="mb-3">
+      <label for="sideImages" class="form-label">Side View Images</label>
+      <input type="file" id="sideImages" class="form-control" multiple (change)="onSideImagesChange($event)" />
+    </div>
+
+    <div class="mb-3">
+      <label for="otherImages" class="form-label">Other View Images</label>
+      <input type="file" id="otherImages" class="form-control" multiple (change)="onOtherImagesChange($event)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="!productForm.valid || !selectedFile">
+      Submit Product
+    </button>
+  </form>
+</div>

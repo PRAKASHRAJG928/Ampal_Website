@@ -1,0 +1,265 @@
+<main
+  class="product-page"
+  [class.hard-top-product]="product.category === 'Hard Top Freezer'"
+  *ngIf="product"
+>
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="product-breadcrumb">
+      <ol>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/products">Freezers</a></li>
+        <li><a routerLink="/products" [queryParams]="{ type: product.type }">{{ product.type }}</a></li>
+        <li><a routerLink="/products" [queryParams]="{ category: product.category }">{{ product.category }}</a></li>
+        <li aria-current="page">{{ product.name }}</li>
+      </ol>
+    </nav>
+
+    <section class="product-overview" aria-labelledby="product-name">
+      <div class="product-gallery">
+        <div class="product-thumbnails" role="group" aria-label="Product images">
+          <button
+            *ngFor="let img of allProductImages; let index = index"
+            type="button"
+            class="product-thumbnail"
+            [class.is-active]="selectedImage === img"
+            [attr.aria-label]="'View ' + product.name + ' image ' + (index + 1)"
+            [attr.aria-pressed]="selectedImage === img"
+            (click)="selectedImage = img"
+          >
+            <img [src]="img" [alt]="product.name + ' ' + product.category + ' view ' + (index + 1)">
+          </button>
+        </div>
+
+        <div class="product-image-stage">
+          <img
+            [src]="selectedImage || product.imageUrl"
+            [alt]="product.name + ' - ' + product.category + ' ' + product.capacity"
+            class="product-main-image"
+          >
+          <span class="product-image-note">For illustrative purposes only</span>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <p class="product-category">{{ product.category }}</p>
+        <h1 id="product-name">{{ product.name }}</h1>
+        <div class="product-capacity">
+          <span>Capacity</span>
+          <strong>{{ product.capacity }}</strong>
+        </div>
+        <p class="product-shipping-note">Inclusive of all taxes <span aria-hidden="true">·</span> Pan-India delivery available</p>
+
+        <h2 class="product-features-title">Key Highlights</h2>
+        <ul class="product-features">
+          <li *ngIf="product.category === 'Glass Top Freezer'"><strong>Tempered Glass Top</strong> for clear product visibility</li>
+          <li *ngIf="product.category === 'Hard Top Freezer'"><strong>Heavy-Duty Hard Top</strong> built for commercial use</li>
+          <li><strong>Energy-Efficient Operation</strong> for lower power draw</li>
+          <li *ngIf="product.category === 'Glass Top Freezer'"><strong>Smooth-Sliding Doors</strong> for effortless customer access</li>
+          <li *ngIf="product.category === 'Hard Top Freezer'"><strong>Insulated Solid Lid</strong> for superior cold retention</li>
+          <li><strong>Eco-Friendly Refrigerant</strong> (low-GWP cooling)</li>
+          <li><strong>360° Castor Wheels</strong> for easy floor mobility</li>
+          <li><strong>Lockable Handle</strong> for secure stock protection</li>
+          <li><strong>Anti-Bacterial Gasket</strong> for hygienic storage</li>
+          <li><strong>High-Ambient Cooling</strong> built for warm Indian climates</li>
+        </ul>
+
+        <div class="product-actions">
+          <button class="product-primary-action" type="button" (click)="showAvailabilityCard = true">
+            Buy Now
+          </button>
+          <a class="product-contact-action" routerLink="/contactus">Request a Quote</a>
+        </div>
+
+        <aside
+          *ngIf="showAvailabilityCard"
+          class="availability-card"
+          role="status"
+          aria-live="polite"
+          aria-labelledby="availability-card-title"
+        >
+          <div class="availability-card-heading">
+            <h2 id="availability-card-title">Direct Sales &amp; Availability</h2>
+            <button
+              class="availability-card-close"
+              type="button"
+              aria-label="Close availability message"
+              (click)="showAvailabilityCard = false"
+            >
+              Close
+            </button>
+          </div>
+          <p>Online checkout for this model is currently <strong>unavailable</strong>.</p>
+          <p>Contact our Coimbatore sales team directly for current stock, bulk pricing, and dispatch timelines.</p>
+          <a
+            class="availability-card-contact"
+            [href]="availabilityWhatsAppUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Enquire on WhatsApp
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="product-service" aria-labelledby="product-service-title">
+      <div class="product-section-heading">
+        <p>SUPPORT &amp; ASSURANCE</p>
+        <h2 id="product-service-title">Delivery &amp; Warranty</h2>
+      </div>
+      <div class="product-service-grid">
+        <article>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M5 13h23v19H5zM28 19h8l7 7v6H28z" />
+              <path d="M33 19v8h10" />
+              <circle cx="13" cy="34" r="4" />
+              <circle cx="36" cy="34" r="4" />
+            </svg>
+          </span>
+          <h3>Pan-India Delivery</h3>
+          <p>Complimentary delivery within 5–7 business days across India</p>
+        </article>
+        <article>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="m24 5 15 6v11c0 10-6 17-15 22C15 39 9 32 9 22V11z" />
+              <path d="m17 24 5 5 10-11" />
+            </svg>
+          </span>
+          <h3>Comprehensive Warranty</h3>
+          <p>Backed by a 1-year comprehensive warranty for commercial peace of mind</p>
+        </article>
+        <article>
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M8 25v-4a16 16 0 0 1 32 0v4" />
+              <rect x="6" y="23" width="9" height="14" rx="4" />
+              <rect x="33" y="23" width="9" height="14" rx="4" />
+              <path d="M38 37c-2 4-6 6-12 6h-3" />
+              <rect x="19" y="39" width="7" height="4" rx="2" />
+            </svg>
+          </span>
+          <h3>Service Support</h3>
+          <p>Dedicated after-sales service support across major metro cities</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="product-specifications" *ngIf="product?.name" aria-labelledby="product-specifications-title">
+      <div class="product-section-heading">
+        <p>TECHNICAL DATA</p>
+        <h2 id="product-specifications-title">Specifications</h2>
+      </div>
+      <p class="specifications-contact" *ngIf="product.name !== 'GTF-300-ACD' && product.name !== 'GTF-400-ACD'">
+        For the complete technical datasheet of {{ product.name }}, please
+        <a routerLink="/contactus">contact our engineering &amp; sales team</a>.
+      </p>
+
+    <!-- GTF300ACD Model -->
+    <div *ngIf="product?.name === 'GTF-300-ACD'">
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <tbody>
+          <tr><th>Description</th><td>Curved Glass Top 300 Litres</td></tr>
+          <tr><th>Make</th><td>AMPAL</td></tr>
+          <tr><th>Model Name</th><td>GTF-300-ACD</td></tr>
+          <tr><th>Equipment Type</th><td>Commercial Deep Freezer</td></tr>
+          <tr><th>Gross Capacity</th><td>320 Litres</td></tr>
+          <tr><th>Net Capacity (Up to Load Line)</th><td>300 Litres</td></tr>
+          <tr><th>Inner Dimensions (W × D × H) – Front</th><td>901 × 552 × 745 mm</td></tr>
+          <tr><th>Inner Dimensions (W × D × H) – Back</th><td>901 × 552 × 795 mm</td></tr>
+          <tr><th>External Dimensions (W × D × H)</th><td>1040 × 686 × 940 mm</td></tr>
+          <tr><th>Footprint (Floor Space)</th><td>0.7134 sq.m (1040 × 686 mm)</td></tr>
+          <tr><th>Outer Cabinet Material</th><td>PPGI Sheet</td></tr>
+          <tr><th>Outer Sheet Thickness</th><td>0.4 mm</td></tr>
+          <tr><th>Inner Cabinet Material</th><td>PPGI Sheet</td></tr>
+          <tr><th>Inner Sheet Thickness</th><td>0.4 mm</td></tr>
+          <tr><th>PUF Insulation Thickness</th><td>70 mm</td></tr>
+          <tr><th>Refrigerant</th><td>R290</td></tr>
+          <tr><th>Refrigerant Charge</th><td>63 g</td></tr>
+          <tr><th>Capillary Position</th><td>External</td></tr>
+          <tr><th>Evaporator Type</th><td>Wrap Around</td></tr>
+          <tr><th>Evaporator Coil Material</th><td>Aluminium</td></tr>
+          <tr><th>Condenser Type</th><td>WOT – External</td></tr>
+          <tr><th>Condenser Coil Material</th><td>Copper-Coated Steel</td></tr>
+          <tr><th>Condenser Fan Make</th><td>Hicool</td></tr>
+          <tr><th>Thermostat Make</th><td>Robertshaw</td></tr>
+          <tr><th>Basket Type</th><td>Mesh Basket</td></tr>
+          <tr><th>Basket Dimensions (L × W × H)</th><td>555 × 205 × 275 mm</td></tr>
+          <tr><th>Basket Quantity</th><td>1</td></tr>
+          <tr><th>Castor Wheel Type</th><td>Swivel</td></tr>
+          <tr><th>Wheel Configuration</th><td>2 with lock / 2 without lock</td></tr>
+          <tr><th>Interior Lighting</th><td>LED Strip Light</td></tr>
+          <tr><th>Lighting Power</th><td>3 W</td></tr>
+          <tr><th>Door Opening Type</th><td>Sliding Door</td></tr>
+          <tr><th>Number of Doors</th><td>2</td></tr>
+          <tr><th>Lock Type</th><td>Key Lock</td></tr>
+          <tr><th>Number of Keys</th><td>2</td></tr>
+          <tr><th>Door Handles</th><td>2</td></tr>
+          <tr><th>Defrosting Method</th><td>Manual</td></tr>
+          <tr><th>Defrost Scraper Included</th><td>1</td></tr>
+          <tr><th>Power Supply</th><td>Single Phase</td></tr>
+          <tr><th>Voltage</th><td>230 V</td></tr>
+          <tr><th>Frequency</th><td>50 Hz</td></tr>
+          <tr><th>Plug Type</th><td>Indian Standard</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+   <!-- GTF400ACD Model -->
+    <div *ngIf="product?.name === 'GTF-400-ACD'">
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <tbody>
+          <tr><th>Description</th><td>Curved Glass Top 400 Litres</td></tr>
+          <tr><th>Make</th><td>AMPAL</td></tr>
+          <tr><th>Model Name</th><td>GTF-400-ACD</td></tr>
+          <tr><th>Equipment Type</th><td>Commercial Deep Freezer</td></tr>
+          <tr><th>Gross Capacity</th><td>400 Litres</td></tr>
+          <tr><th>Net Capacity (Up to Load Line)</th><td>360 Litres</td></tr>
+          <tr><th>Inner Dimensions (W × D × H) – Front</th><td>1093 × 552 × 745 mm</td></tr>
+          <tr><th>Inner Dimensions (W × D × H) – Back</th><td>1093 × 552 × 795 mm</td></tr>
+          <tr><th>External Dimensions (W × D × H)</th><td>1230 × 686 × 940 mm</td></tr>
+          <tr><th>Footprint (Floor Space)</th><td>0.8404 sq.m (1230 × 686 mm)</td></tr>
+          <tr><th>Outer Cabinet Material</th><td>PPGI Sheet</td></tr>
+          <tr><th>Outer Sheet Thickness</th><td>0.4 mm</td></tr>
+          <tr><th>Inner Cabinet Material</th><td>PPGI Sheet</td></tr>
+          <tr><th>Inner Sheet Thickness</th><td>0.4 mm</td></tr>
+          <tr><th>PUF Insulation Thickness</th><td>70 mm</td></tr>
+          <tr><th>Refrigerant</th><td>R290</td></tr>
+          <tr><th>Refrigerant Charge</th><td>72 g</td></tr>
+          <tr><th>Capillary Position</th><td>External</td></tr>
+          <tr><th>Evaporator Type</th><td>Wrap Around</td></tr>
+          <tr><th>Evaporator Coil Material</th><td>Aluminium</td></tr>
+          <tr><th>Condenser Type</th><td>WOT – External</td></tr>
+          <tr><th>Condenser Coil Material</th><td>Copper-Coated Steel</td></tr>
+          <tr><th>Condenser Fan Make</th><td>Hicool</td></tr>
+          <tr><th>Thermostat Make</th><td>Robertshaw</td></tr>
+          <tr><th>Basket Type</th><td>Mesh Basket</td></tr>
+          <tr><th>Basket Dimensions (L × W × H)</th><td>555 × 205 × 275 mm</td></tr>
+          <tr><th>Basket Quantity</th><td>1</td></tr>
+          <tr><th>Castor Wheel Type</th><td>Swivel</td></tr>
+          <tr><th>Wheel Configuration</th><td>2 with lock / 2 without lock</td></tr>
+          <tr><th>Interior Lighting</th><td>LED Strip Light</td></tr>
+          <tr><th>Lighting Power</th><td>3 W</td></tr>
+          <tr><th>Door Opening Type</th><td>Sliding Door</td></tr>
+          <tr><th>Number of Doors</th><td>2</td></tr>
+          <tr><th>Lock Type</th><td>Key Lock</td></tr>
+          <tr><th>Number of Keys</th><td>2</td></tr>
+          <tr><th>Door Handles</th><td>2</td></tr>
+          <tr><th>Defrosting Method</th><td>Manual</td></tr>
+          <tr><th>Defrost Scraper Included</th><td>1</td></tr>
+          <tr><th>Power Supply</th><td>Single Phase</td></tr>
+          <tr><th>Voltage</th><td>230 V</td></tr>
+          <tr><th>Frequency</th><td>50 Hz</td></tr>
+          <tr><th>Plug Type</th><td>Indian Standard</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </section>
+</div>
+</main>
+

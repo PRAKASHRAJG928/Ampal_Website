@@ -1,0 +1,112 @@
+<section class="hero-banner" aria-label="Featured AMPAL products">
+  <swiper-container
+    #heroSwiper
+    class="hero-swiper"
+    aria-label="AMPAL product highlights"
+    slides-per-view="1"
+    autoplay="true"
+    autoplay-delay="5000"
+    autoplay-disable-on-interaction="false"
+    loop="true"
+    speed="700"
+    effect="fade"
+    fade-effect-cross-fade="true"
+    (swiperslidechange)="updateActiveSlide()"
+  >
+    <swiper-slide class="hero-slide hero-slide--cooling">
+      <img class="hero-image" src="assets/images/ampal-hero-engineered-cooling-clean-textfree.png" alt="" />
+
+      <div class="hero-copy hero-copy--cooling">
+        <p class="hero-kicker">Engineered for Excellence</p>
+        <h1>Built to Keep Things <em>Cool.</em></h1>
+        <p class="hero-description">
+          High-performance deep freezers engineered for lasting reliability and quality.
+        </p>
+        <a class="hero-cta" routerLink="/products">
+          Explore Our Products
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </swiper-slide>
+
+    <swiper-slide class="hero-slide hero-slide--tamil-nadu">
+      <img class="hero-image" src="assets/images/ampal-hero-icy-peaks-clean-textfree.png" alt="" />
+
+      <div class="hero-copy hero-copy--tamil-nadu">
+        <p class="hero-kicker">India's Trusted Freezer Brand</p>
+        <h2>Unmatched <em>Quality</em></h2>
+        <p class="hero-description">
+          Precision-built commercial freezers crafted in India.
+        </p>
+        <a class="hero-cta" routerLink="/products">
+          Explore Our Products
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </swiper-slide>
+
+    <swiper-slide class="hero-slide hero-slide--hard-top">
+      <img class="hero-image" src="assets/images/ampal-hero-hard-top-clean-textfree.png" alt="" />
+
+      <div class="hero-copy hero-copy--hard-top">
+        <p class="hero-kicker">HT Series <span aria-hidden="true">|</span> Hard Top Freezer</p>
+        <h2>Built Tough.<br />Keeps Things <em>Frozen.</em></h2>
+        <p class="hero-description">Heavy-duty deep freezers for commercial storage.</p>
+        <a class="hero-cta" [routerLink]="'/products'" [queryParams]="{ category: 'Hard Top Freezer' }">
+          Explore HT Series
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </swiper-slide>
+
+    <swiper-slide class="hero-slide hero-slide--deep-freezer">
+      <img class="hero-image" src="assets/images/ampal-hero-deep-freezer-clean-textfree.png" alt="" />
+
+      <div class="hero-copy hero-copy--deep-freezer">
+        <p class="hero-kicker">Deep Freezers</p>
+        <h2>Keeps Your Business <em>Colder, Longer.</em></h2>
+        <p class="hero-description">Reliable. Energy efficient. Built to perform.</p>
+        <a class="hero-cta" routerLink="/products">
+          Explore Our Freezers
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </swiper-slide>
+
+    <swiper-slide class="hero-slide hero-slide--reliability">
+      <img class="hero-image" src="assets/images/ampal-hero-ht-series-clean-textfree.png" alt="" />
+
+      <div class="hero-copy hero-copy--reliability">
+        <p class="hero-kicker">HT Series <span aria-hidden="true">|</span> Hard Top Freezers</p>
+        <h2>Built for Reliability.<br /><em>Made to Last.</em></h2>
+        <p class="hero-description">
+          Dependable commercial freezing solutions for everyday performance.
+        </p>
+        <a class="hero-cta hero-cta--light" [routerLink]="'/products'" [queryParams]="{ category: 'Hard Top Freezer' }">
+          Explore HT Series
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg> 
+        </a>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+  <div class="hero-controls">
+    <button class="hero-arrow hero-arrow--previous" type="button" aria-label="Previous slide" (click)="previousSlide()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
+    <button class="hero-arrow hero-arrow--next" type="button" aria-label="Next slide" (click)="nextSlide()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
+  </div>
+
+  <div class="hero-pagination" role="group" aria-label="Choose a hero slide">
+    <button
+      *ngFor="let slideIndex of slideIndexes"
+      type="button"
+      [class.is-active]="activeSlideIndex === slideIndex"
+      [attr.aria-label]="'Go to slide ' + (slideIndex + 1)"
+      [attr.aria-current]="activeSlideIndex === slideIndex ? 'true' : null"
+      (click)="goToSlide(slideIndex)"
+    ></button>
+  </div>
+</section>

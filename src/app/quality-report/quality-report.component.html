@@ -1,0 +1,166 @@
+<div class="container-fluid my-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h4 class="text-primary">
+        <i class="bi bi-clipboard-check-fill me-2"></i> Quality Checks Performed
+      </h4>
+    </div>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Report Display -->
+  <div *ngIf="report">
+    <!-- Product Info Cards (Stylish Pill Style) -->
+    <div class="row gy-3 mb-4">
+  <!-- Model -->
+  <div class="col-md-4">
+    <div class="bg-white shadow-sm rounded border-bottom border-4 border-primary p-3 d-flex align-items-center gap-3">
+      <div class="bg-primary-subtle text-primary d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
+        <i class="bi bi-cpu fs-5"></i>
+      </div>
+      <div>
+        <div class="text-muted small">Model</div>
+        <div class="fw-semibold fs-5 text-dark">{{ report.modelNumber }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Serial Number -->
+  <div class="col-md-4">
+    <div class="bg-white shadow-sm rounded border-bottom border-4 border-info p-3 d-flex align-items-center gap-3">
+      <div class="bg-info-subtle text-info d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
+        <i class="bi bi-hash fs-5"></i>
+      </div>
+      <div>
+        <div class="text-muted small">Serial Number</div>
+        <div class="fw-semibold fs-5 text-dark">{{ report.serialNumber }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manufacture Date -->
+  <div class="col-md-4">
+    <div class="bg-white shadow-sm rounded border-bottom border-4 border-success p-3 d-flex align-items-center gap-3">
+      <div class="bg-success-subtle text-success d-flex align-items-center justify-content-center rounded-circle" style="width: 36px; height: 36px;">
+        <i class="bi bi-calendar-event fs-5"></i>
+      </div>
+      <div>
+        <div class="text-muted small">Manufacture Date</div>
+        <div class="fw-semibold fs-5 text-dark">{{ report.manufactureDate }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Stylish Quality Check Cards -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5">
+      <div class="col" *ngFor="let test of report.qualityChecks; let i = index">
+        <div class="p-3 rounded shadow-sm d-flex flex-column justify-content-between" [ngClass]="getCardColor(i)">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div class="d-flex gap-2">
+              <div class="rounded-circle d-flex align-items-center justify-content-center text-white bg-secondary" style="width: 32px; height: 32px;">
+                <i class="bi bi-gear-fill fs-6"></i>
+              </div>
+              <h6 class="mb-0 fw-semibold text-dark">{{ test.testName }}</h6>
+            </div>
+            <span class="badge bg-white text-success fw-semibold px-3 py-1 rounded-pill shadow-sm">
+              <i class="bi bi-check-circle-fill me-1"></i> {{ test.status }}
+            </span>
+          </div>
+          <p class="mb-0 text-dark small">{{ test.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Temperature Chart -->
+    <div class="card shadow-sm border-0" style="max-width: 700px;">
+      <div class="card-header bg-white border-bottom">
+        <h5 class="mb-0 text-info">
+          <i class="bi bi-thermometer-half me-2"></i> Internal Temperature Drop Graph
+        </h5>
+      </div>
+      <div class="card-body">
+        <div style="position: relative; height: 300px;">
+          <canvas baseChart
+                  [data]="temperatureChartData"
+                  [options]="temperatureChartOptions"
+                  [type]="'line'">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!--
+<div class="container my-4">
+  <h4 class="mb-4">
+    <i class="bi bi-clipboard-check text-success"></i>
+    Quality Checks Performed
+  </h4>
+
+  <!-- Error Message 
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Report Display 
+  <div *ngIf="report">
+    <!-- Product Info 
+    <div class="mb-4">
+      <h5>Product Info</h5>
+      <p><strong>Model:</strong> {{ report.modelNumber }}</p>
+      <p><strong>Serial Number:</strong> {{ report.serialNumber }}</p>
+      <p><strong>Manufacture Date:</strong> {{ report.manufactureDate }}</p>
+    </div>
+
+    <!-- Quality Checks Table 
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Test Name</th>
+              <th>Status</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let test of report.qualityChecks">
+              <td>{{ test.testName }}</td>
+              <td>
+                <span class="badge bg-success">
+                  <i class="bi bi-check2-circle"></i> {{ test.status }}
+                </span>
+              </td>
+              <td>{{ test.description }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Temperature Chart 
+    <div class="mt-5">
+      <h4>Internal Temperature Drop Graph</h4>
+      <div class="card shadow-sm p-3" style="max-width: 600px;">
+        <div style="position: relative; height: 300px;">
+          <canvas baseChart
+                  [data]="temperatureChartData"
+                  [options]="temperatureChartOptions"
+                  [type]="'line'">
+          </canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://ampalindia.com/#organization",
+  "name": "AMPAL Freezers India Pvt. Ltd.",
+  "alternateName": "AMPAL India",
+  "url": "https://ampalindia.com/",
+  "logo": "https://ampalindia.com/assets/logo7%20.png",
+  "email": "sk@ampalindia.com",
+  "telephone": "+91-7200015145",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "S.F. No. 341/5C2, Door No. 2/360-E, Bodipalayam, Seerapalayam Village",
+    "addressLocality": "Madukkarai, Coimbatore",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "641105",
+    "addressCountry": "IN"
+  }
+}
